@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:implement_test_mobile_app/constants/hardware_data.dart';
+import '../../constants/hardware_data.dart';
 
 import '../../models/cpu.dart';
 import '../../models/gpu.dart';
