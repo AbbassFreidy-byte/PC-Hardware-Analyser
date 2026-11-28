@@ -9,5 +9,6 @@ class HardwareAnalyserApp extends StatelessWidget {
 
   Widget build(BuildContext context)
 {
+
 }
 }
