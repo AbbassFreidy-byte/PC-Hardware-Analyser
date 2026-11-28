@@ -43,6 +43,7 @@ class HardwareCalculator {
   }
 
   static int recommendedPSU(int estimatedPower) {
+    if (estimatedPower == 0) return 0;
     estimatedPower = (estimatedPower * 1.3).ceil();
     const psuSizes = [
       250,
