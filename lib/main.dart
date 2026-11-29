@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:pc_analyser/services/diagnostic_service.dart';
+
 import './widgets/app_header.dart';
 import './widgets/info_card.dart';
 import './widgets/score_card.dart';
@@ -12,6 +14,8 @@ import './models/cpu.dart';
 import './models/gpu.dart';
 import './models/ram.dart';
 import './models/motherboard.dart';
+import './widgets/recommendation_msg.dart';
+import './services/build_diagnostic.dart';
 
 void main() {
   runApp(const HardwareAnalyserApp());
@@ -43,7 +47,6 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
   int currentThemeIndex = 0;
 
   Color get accent => ThemeManager.getTheme(currentThemeIndex).accent;
@@ -52,8 +55,7 @@ class _HomePageState extends State<HomePage> {
 
   void changeTheme() {
     setState(() {
-      currentThemeIndex =
-          (currentThemeIndex + 1) % ThemeManager.themeSize();
+      currentThemeIndex = (currentThemeIndex + 1) % ThemeManager.themeSize();
     });
   }
 
@@ -67,13 +69,23 @@ class _HomePageState extends State<HomePage> {
 
   int get score => HardwareCalculator.calculateScore(selectedCpu, selectedGpu);
 
-  double get bottleneck => HardwareCalculator.calculateBottleneck(selectedCpu, selectedGpu);
+  double get bottleneck =>
+      HardwareCalculator.calculateBottleneck(selectedCpu, selectedGpu);
 
-  String get coolingStatus => HardwareCalculator.calculateCoolingStatus(cpuTemp, gpuTemp);
+  String get coolingStatus =>
+      HardwareCalculator.calculateCoolingStatus(cpuTemp, gpuTemp);
 
-  int get estimatedWatts => HardwareCalculator.calculateWatts(selectedCpu, selectedGpu, selectedRam);
+  int get estimatedWatts =>
+      HardwareCalculator.calculateWatts(selectedCpu, selectedGpu, selectedRam);
 
   int get recommendedPSU => HardwareCalculator.recommendedPSU(estimatedWatts);
+
+  BuildDiagnostic get diagnostic => DiagnosticService.getDiagnostic(
+    cpu: selectedCpu,
+    gpu: selectedGpu,
+    motherboard: selectedMotherboard,
+    ram: selectedRam,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -85,64 +97,86 @@ class _HomePageState extends State<HomePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               /// HEADER
-              AppHeader(accent: accent, onThemeChanged: changeTheme,),
+              AppHeader(accent: accent, onThemeChanged: changeTheme),
 
               const SizedBox(height: 35),
               const Text(
                 "System overview",
-                style: TextStyle(
-                  fontSize: 28,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 15),
+
               /// SCORE CARD
               ScoreCard(card: card, score: score, accent: accent),
 
               const SizedBox(height: 20),
+
               /// CPU/GPU
               Row(
                 children: [
-
                   Expanded(
-                    child: InfoCard(card: card, accent: accent, icon: Icons.memory, title: "CPU", subtitle: selectedCpu?.name ?? "Choose Your CPU"),
+                    child: InfoCard(
+                      card: card,
+                      accent: accent,
+                      icon: Icons.memory,
+                      title: "CPU",
+                      subtitle: selectedCpu?.name ?? "Choose Your CPU",
+                    ),
                   ),
 
                   const SizedBox(width: 15),
                   Expanded(
-                    child: InfoCard(card: card, accent: accent, icon: Icons.developer_board, title: "Motherboard", subtitle: selectedMotherboard?.name ?? "Choose Your Motherboard"),
+                    child: InfoCard(
+                      card: card,
+                      accent: accent,
+                      icon: Icons.developer_board,
+                      title: "Motherboard",
+                      subtitle:
+                          selectedMotherboard?.name ??
+                          "Choose Your Motherboard",
+                    ),
                   ),
                   const SizedBox(width: 15),
                   Expanded(
-                    child: InfoCard(card: card, accent: accent, icon: Icons.developer_board, title: "RAM", subtitle: selectedRam?.type ?? "Choose Your Ram Type"),
+                    child: InfoCard(
+                      card: card,
+                      accent: accent,
+                      icon: Icons.developer_board,
+                      title: "RAM",
+                      subtitle: selectedRam?.type ?? "Choose Your Ram Type",
+                    ),
                   ),
                   const SizedBox(width: 15),
                   Expanded(
-                    child: InfoCard(card: card, accent: accent, icon: Icons.videogame_asset, title: "GPU", subtitle: selectedGpu?.name ?? "Choose Your GPU"),
+                    child: InfoCard(
+                      card: card,
+                      accent: accent,
+                      icon: Icons.videogame_asset,
+                      title: "GPU",
+                      subtitle: selectedGpu?.name ?? "Choose Your GPU",
+                    ),
                   ),
                 ],
               ),
-
+              const SizedBox(height: 20),
+              RecommendationMsg(
+                card: card,
+                icon: diagnostic.icon,
+                title: diagnostic.title,
+                subtitle: diagnostic.message,
+                level: diagnostic.level
+              ),
               const SizedBox(height: 40),
 
               Row(
-                mainAxisAlignment:
-                MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: const [
                   Text(
                     "Tune your performance",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 26,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 26),
                   ),
-                  Text(
-                    "3 TOOLS",
-                    style: TextStyle(
-                      color: Colors.grey,
-                    ),
-                  ),
+                  Text("3 TOOLS", style: TextStyle(color: Colors.grey)),
                 ],
               ),
 
@@ -194,7 +228,11 @@ class _HomePageState extends State<HomePage> {
               const SizedBox(height: 15),
 
               /// BOTTLENECK
-              BottleneckWidget(card: card, accent: accent, bottleneck: bottleneck),
+              BottleneckWidget(
+                card: card,
+                accent: accent,
+                bottleneck: bottleneck,
+              ),
 
               const SizedBox(height: 15),
 

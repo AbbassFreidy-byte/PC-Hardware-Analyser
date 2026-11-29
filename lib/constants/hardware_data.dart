@@ -56,10 +56,10 @@ class HardwareData {
 
   static const gpuData = [
     Gpu(name: "RTX 5090", score: 100, watts: 575, vram: 32),
-
     Gpu(name: "RX 9070 XT", score: 95, watts: 300, vram: 16),
-
-    Gpu(name: "GTX 1030", score: 15, watts: 30, vram: 2),
+    Gpu(name: "RTX 2060", score: 70, watts: 180, vram: 12),
+    Gpu(name: "GTX 1030", score: 35, watts: 30, vram: 2),
+    Gpu(name: "GT 730", score: 15, watts: 49, vram: 2),
   ];
 
   static const motherboards = [

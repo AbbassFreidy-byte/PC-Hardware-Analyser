@@ -102,7 +102,7 @@ class HardwareAnalyzerWidget extends StatelessWidget {
           ),
           ResultTile(
             accent: accent,
-            title: "Recommended Wattage",
+            title: "Recommended PSU",
             value: "$recommendedWatts W",
           ),
         ],

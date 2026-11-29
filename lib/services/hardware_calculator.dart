@@ -20,18 +20,28 @@ class HardwareCalculator {
     return (selectedCpu.score - selectedGpu.score).abs().toDouble();
   }
 
-  static String calculateCoolingStatus(double cpuTemp, double gpuTemp) {
-    double avg = (cpuTemp + gpuTemp) / 2;
+  static String calculateCoolingStatus(
+      double cpuTemp,
+      double gpuTemp,
+      ) {
 
-    if (avg <= 65) {
+    if (cpuTemp >= 90) {
+      return "CPU Overheating";
+    }
+
+    if (gpuTemp >= 90) {
+      return "GPU Overheating";
+    }
+
+    if (cpuTemp >= 80 || gpuTemp >= 80) {
+      return "Temperatures Elevated";
+    }
+
+    if (cpuTemp <= 65 && gpuTemp <= 65) {
       return "Excellent";
     }
 
-    if (avg <= 80) {
-      return "Good";
-    }
-
-    return "Upgrade Cooling";
+    return "Good";
   }
 
   static int calculateWatts(Cpu? selectedCpu, Gpu? selectedGpu , Ram? selectedRam) {

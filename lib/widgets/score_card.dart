@@ -11,7 +11,24 @@ class ScoreCard extends StatelessWidget {
   final Color card;
   final int score;
   final Color accent;
-
+  String ScoreResult () {
+    if (score >= 90) {
+      return "Elite Gaming & Productivity";
+    } else if (score >= 80) {
+      return "Excellent Performance";
+    }else if (score >= 70) {
+      return "Good Performance";
+    } else if (score >= 60) {
+      return "Balanced Mid-Range Build";
+    } else if (score >= 50) {
+      return "Entry-Level Performance";
+    } else if (score >= 30) {
+      return "Basic Computing Only";
+    } else if (score > 0) {
+      return "Low Performance";
+    }
+    return "Waiting for Hardware Selection";
+  }
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -22,18 +39,13 @@ class ScoreCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-
           Expanded(
             child: Column(
-              crossAxisAlignment:
-              CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
                   "ESTIMATED PC SCORE",
-                  style: TextStyle(
-                    color: Colors.grey,
-                    letterSpacing: 2,
-                  ),
+                  style: TextStyle(color: Colors.grey, letterSpacing: 2),
                 ),
                 const SizedBox(height: 15),
                 Text(
@@ -52,20 +64,13 @@ class ScoreCard extends StatelessWidget {
                   ),
                   decoration: BoxDecoration(
                     color: accent.withOpacity(.15),
-                    borderRadius:
-                    BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    score > 85
-                        ? "Excellent Performance"
-                        : score > 60
-                        ? "Good Performance"
-                        : "Waiting Input",
-                    style: TextStyle(
-                      color: accent,
-                    ),
+                      ScoreResult(),
+                    style: TextStyle(color: accent),
                   ),
-                )
+                ),
               ],
             ),
           ),
@@ -90,9 +95,9 @@ class ScoreCard extends StatelessWidget {
                   fontSize: 30,
                   fontWeight: FontWeight.bold,
                 ),
-              )
+              ),
             ],
-          )
+          ),
         ],
       ),
     );
