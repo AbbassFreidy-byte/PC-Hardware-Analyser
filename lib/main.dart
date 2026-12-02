@@ -96,7 +96,7 @@ class _HomePageState extends State<HomePage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              /// HEADER
+
               AppHeader(accent: accent, onThemeChanged: changeTheme),
 
               const SizedBox(height: 35),
@@ -107,12 +107,12 @@ class _HomePageState extends State<HomePage> {
 
               const SizedBox(height: 15),
 
-              /// SCORE CARD
+
               ScoreCard(card: card, score: score, accent: accent),
 
               const SizedBox(height: 20),
 
-              /// CPU/GPU
+
               Row(
                 children: [
                   Expanded(
@@ -182,7 +182,7 @@ class _HomePageState extends State<HomePage> {
 
               const SizedBox(height: 20),
 
-              /// HARDWARE ANALYZER
+
               HardwareAnalyzerWidget(
                 card: card,
                 accent: accent,
@@ -227,7 +227,7 @@ class _HomePageState extends State<HomePage> {
 
               const SizedBox(height: 15),
 
-              /// BOTTLENECK
+
               BottleneckWidget(
                 card: card,
                 accent: accent,
@@ -236,7 +236,7 @@ class _HomePageState extends State<HomePage> {
 
               const SizedBox(height: 15),
 
-              /// COOLING
+
               CoolingOptimizerWidget(
                 card: card,
                 accent: accent,
