@@ -134,19 +134,24 @@ class _HomePageState extends State<HomePage> {
                       title: "Motherboard",
                       subtitle:
                           selectedMotherboard?.name ??
-                          "Choose Your Motherboard",
+                          "Choose Your Board",
                     ),
                   ),
-                  const SizedBox(width: 15),
+                  ],
+              ),
+                  const SizedBox(height: 15),
+                  Row(
+                    children: [
                   Expanded(
                     child: InfoCard(
                       card: card,
                       accent: accent,
                       icon: Icons.developer_board,
                       title: "RAM",
-                      subtitle: selectedRam?.type ?? "Choose Your Ram Type",
+                      subtitle: selectedRam?.type ?? "Choose Your Ram",
                     ),
                   ),
+
                   const SizedBox(width: 15),
                   Expanded(
                     child: InfoCard(
@@ -167,7 +172,7 @@ class _HomePageState extends State<HomePage> {
                 subtitle: diagnostic.message,
                 level: diagnostic.level
               ),
-              const SizedBox(height: 40),
+              const SizedBox(height: 20),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

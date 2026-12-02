@@ -19,32 +19,36 @@ class InfoCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 150,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: card,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
-        crossAxisAlignment:
-        CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(icon, color: accent),
+
           const SizedBox(height: 15),
+
           Text(
             title,
             style: const TextStyle(
               color: Colors.grey,
             ),
           ),
+
           const SizedBox(height: 5),
+
           Text(
             subtitle,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 17,
             ),
-          )
+          ),
         ],
       ),
     );
